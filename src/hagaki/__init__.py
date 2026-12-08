@@ -5,7 +5,7 @@ from csv import DictReader
 from pathlib import Path
 from .pdfbase import FontFace, PdfBase, FlexTemplate
 
-__version__ = '0.1.1'
+__version__ = '0.1.2'
 
 class Hagaki:
   """addressee printer for japanese postcard"""
@@ -140,7 +140,10 @@ class Hagaki:
   def add_card(self, data):
     """Add page and fill placeholder"""
     self.pdf.add_page()
-    tplname = 'titled' if data['役職'] else 'base'
+
+    tplname = 'titled' \
+      if data.get('役職') else 'joint' \
+      if data.get('名2') else 'base'
     elem = self.conf['elements'][tplname]
     for key in elem:
       s = ''.join(data.get(k, k) for k in elem[key].get('content',[key]))

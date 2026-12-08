@@ -37,6 +37,8 @@ elements:
     姓1: {pos: [52,30], rect: [12,10], size: 24}
     名1: {pos: [52,70], rect: [12,10], size: 24}
     敬称1: {pos: [52,110], rect: [12,10], size: 24}
+  joint:
+    <<: *base
     姓2: {pos: [36,30], rect: [12,10], size: 24}
     名2: {pos: [36,70], rect: [12,10], size: 24}
     敬称2: {pos: [36,110], rect: [12,10], size: 24}
