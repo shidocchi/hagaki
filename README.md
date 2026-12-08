@@ -4,7 +4,7 @@ addressee printer for Japanese postcard
 - はがき宛名印刷を行います
 
 - Microsoft Wordのない環境でも印刷可能です
-    - 住所データの読み込みにはcsvまたはopenpyxlを使用
+    - 住所データの読み込みにはcsv (BOMつきUTF8) を使用
     - PDF生成はfpdf2のFlexTemplateを使用
 
 - 以下のフォントをテストに使用しています
