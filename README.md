@@ -4,6 +4,25 @@ addressee printer for Japanese postcard
 ![役職あり](img/screenshot-20261208_161410.png)
 ![連名あり](img/screenshot-20261208_161539.png)
 
+```
+$ python -m hagaki --help
+usage: hagaki [-h] [--out OUT] [--csv CSV] [--page {a6,hagaki}] [--margin MARGIN] [--font {biz,ud,yu,yudb,hgsk,hgkk}] [--mono {biz,ud}] [--do {print,open}] [--adjust]
+
+addressee printer for Japanese postcard
+
+options:
+  -h, --help            show this help message and exit
+  --out OUT             output filename
+  --csv CSV             input csvfile
+  --page {a6,hagaki}    page size
+  --margin MARGIN       margin mm
+  --font {biz,ud,yu,yudb,hgsk,hgkk}
+                        font
+  --mono {biz,ud}       monospace font
+  --do {print,open}     operation
+  --adjust              put background for adjustment
+```
+
 ## 概要
 
 - はがき宛名印刷を行います
