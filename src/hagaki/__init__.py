@@ -17,7 +17,9 @@ class Hagaki:
       raise ValueError('No available fonts')
     self.args = self.get_args()
     self.pdf = self.init_pdf()
-    self.tpl = self.get_template()
+    self.tpl = {}
+    for tplname in self.conf['elements']:
+      self.tpl[tplname] = self.get_template(tplname)
     self.table = self.init_table()
     self.repl = {
       '郵便番号': lambda x:' '.join(list(x)),
@@ -90,7 +92,7 @@ class Hagaki:
     parser.add_argument('--mono', help='monospace font',
       choices=self.mono)
     parser.add_argument('--do', help='operation',
-      choices=self.conf['choices']['do'])
+      choices=('open','print'))
     parser.add_argument('--adjust', help='put background for adjustment',
       action='store_true')
     parser.set_defaults(**self.conf['default'])
@@ -112,11 +114,11 @@ class Hagaki:
       pdf.add_font(self.args.mono, '', self.font[self.args.mono])
     return pdf
 
-  def get_template(self) -> FlexTemplate:
+  def get_template(self, tplname) -> FlexTemplate:
     """Setup postcard template"""
     elems = []
-    for key in self.conf['elements']:
-      val = self.conf['elements'][key]
+    for key in self.conf['elements'][tplname]:
+      val = self.conf['elements'][tplname][key]
       e = {'name':key, 'type':'T',
            'font':self.args.font, 'size':val['size'],
            'multiline':True, 'wrapmode':'CHAR',
@@ -138,11 +140,14 @@ class Hagaki:
   def add_card(self, data):
     """Add page and fill placeholder"""
     self.pdf.add_page()
-    for key in data:
+    tplname = 'titled' if data['役職'] else 'base'
+    elem = self.conf['elements'][tplname]
+    for key in elem:
+      s = ''.join(data.get(k, k) for k in elem[key].get('content',[key]))
       if key in self.repl:
-        data[key] = self.repl[key](data[key])
-      self.tpl.set(key, data[key])
-    self.tpl.render()
+        s = self.repl[key](s)
+      self.tpl[tplname].set(key, s)
+    self.tpl[tplname].render()
 
   def load_data(self):
     with open(
