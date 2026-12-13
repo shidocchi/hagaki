@@ -5,7 +5,7 @@ from csv import DictReader
 from pathlib import Path
 from .pdfbase import FontFace, PdfBase, FlexTemplate
 
-__version__ = '0.1.2'
+__version__ = '0.2.0'
 
 class Hagaki:
   """addressee printer for japanese postcard"""

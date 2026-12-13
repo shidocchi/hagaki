@@ -30,24 +30,24 @@ default:
 
 elements:
   base: &base
-    郵便番号: {pos: [44,14], rect: [48,6], size: 20, mono: true}
-    住所1: {pos: [84,26], rect: [8,5], size: 14, content: [都道府県,住所1]}
-    住所2: {pos: [78,46], rect: [8,5], size: 14}
-    会社名: {pos: [64,30], rect: [8,5], size: 14}
-    姓1: {pos: [52,30], rect: [12,10], size: 24}
-    名1: {pos: [52,70], rect: [12,10], size: 24}
-    敬称1: {pos: [52,110], rect: [12,10], size: 24}
+    郵便番号: {pos: [44,8], rect: [55,6], size: 21, mono: true}
+    住所1: {pos: [84,22], rect: [8,5], size: 14, content: [都道府県,住所1]}
+    住所2: {pos: [78,42], rect: [8,5], size: 14}
+    会社名: {pos: [64,26], rect: [8,5], size: 14}
+    姓1: {pos: [52,26], rect: [12,10], size: 24}
+    名1: {pos: [52,66], rect: [12,10], size: 24}
+    敬称1: {pos: [52,106], rect: [12,10], size: 24}
   joint:
     <<: *base
-    姓2: {pos: [36,30], rect: [12,10], size: 24}
-    名2: {pos: [36,70], rect: [12,10], size: 24}
-    敬称2: {pos: [36,110], rect: [12,10], size: 24}
+    姓2: {pos: [36,26], rect: [12,10], size: 24}
+    名2: {pos: [36,66], rect: [12,10], size: 24}
+    敬称2: {pos: [36,106], rect: [12,10], size: 24}
   titled:
     <<: *base
-    役職: {pos: [54,30], rect: [8,4], size: 12}
-    姓1: {pos: [52,48], rect: [12,8], size: 24}
-    名1: {pos: [52,80], rect: [12,8], size: 24}
-    敬称1: {pos: [52,112], rect: [12,8], size: 24}
+    役職: {pos: [54,26], rect: [8,4], size: 12}
+    姓1: {pos: [52,44], rect: [12,8], size: 24}
+    名1: {pos: [52,74], rect: [12,8], size: 24}
+    敬称1: {pos: [52,108], rect: [12,8], size: 24}
 
 translate:
   '-': ｜
